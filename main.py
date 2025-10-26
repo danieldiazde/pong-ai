@@ -12,14 +12,13 @@ running = True
 
 player = Paddle(x=60, y=(SCREEN_HEIGHT-80)//2, speed=8)
 computer = Paddle(x=SCREEN_WIDTH-80, y=(SCREEN_HEIGHT-80)//2, speed=8)
-ball = Ball(100,0)
-
-BALL_SPACE = pygame.Rect(75,0, SCREEN_WIDTH-160, SCREEN_HEIGHT)
+ball = Ball(SCREEN_WIDTH//2,SCREEN_HEIGHT//2)
+GAME_BOUNDS = pygame.Rect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT)
 
 square_space = 15
  
 while running:
-    for event in pygame.event.get():#pygame.event.get() returns the events queue in pygame.event.Event
+    for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
@@ -35,9 +34,12 @@ while running:
 
     computer.draw(screen)
 
-    ball.move(bounds=BALL_SPACE)
+    if ball.rect.colliderect(player.rect):
+        ball.speed_x *=-1
+        ball.speed_y += player.direction*10
+    ball.move(bounds=GAME_BOUNDS)
     ball.draw(screen)
 
-    pygame.display.update() #Updates the display surface
+    pygame.display.update()  
     clock.tick(60)
      
