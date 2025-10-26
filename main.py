@@ -1,5 +1,7 @@
 import pygame
 from sys import exit
+from utils import Paddle, Ball
+
 
 pygame.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 1280,720
@@ -8,56 +10,33 @@ pygame.display.set_caption('Pong')
 clock = pygame.time.Clock()
 running = True
 
-BAR_WIDTH, BAR_HEIGHT = 20,100
+player = Paddle(x=60, y=(SCREEN_HEIGHT-80)//2, speed=8)
+computer = Paddle(x=SCREEN_WIDTH-80, y=(SCREEN_HEIGHT-80)//2, speed=8)
+ball = Ball(100,0)
 
-player = pygame.Surface((BAR_WIDTH, BAR_HEIGHT))
-player.fill(color='white')
+BALL_SPACE = pygame.Rect(75,0, SCREEN_WIDTH-160, SCREEN_HEIGHT)
 
-computer = pygame.Surface((BAR_WIDTH, BAR_HEIGHT))
-computer.fill(color='white')
-
-BALL_DIAMETER = 15
-BALL_RADIUS = 7.5
-
-CORNER_SPACE = 60
-GAME_SPACE = range(100, SCREEN_WIDTH-100)
-
-ball_surf = pygame.Surface((BALL_DIAMETER, BALL_DIAMETER), pygame.SRCALPHA)
-pygame.draw.circle(ball_surf, 'white', (BALL_RADIUS, BALL_RADIUS), BALL_RADIUS)
-ball_x = 100
-ball_y = 100
-
-circle_radius = 10
-circle_space = 38
+square_space = 15
  
 while running:
     for event in pygame.event.get():#pygame.event.get() returns the events queue in pygame.event.Event
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
+            
+    screen.fill(color='gray7')
 
-    screen.fill(color='black')
-
-    for x in range(70, SCREEN_WIDTH - 70 +1, circle_space):
-        pygame.draw.circle(screen, 'white', (x, 70), circle_radius)
-    for x in range(70, SCREEN_WIDTH - 70 +1, circle_space):
-        pygame.draw.circle(screen, 'white', (x, SCREEN_HEIGHT - 70), circle_radius)
-
-    pygame.draw.rect(screen, 'white', ((SCREEN_WIDTH - 15) // 2, 100, 15, SCREEN_HEIGHT- 200))
-
-    screen.blit(player, dest=(60,100))
-
-    screen.blit(computer, dest=(SCREEN_WIDTH-80, 100))
-
-    if ball_x in GAME_SPACE:
-        ball_x +=8
-    else:
-        ball_x =100
-    screen.blit(ball_surf, dest=(ball_x, ball_y))
+    for y in range(0, SCREEN_HEIGHT, square_space):
+        pygame.draw.rect(screen, 'white',((SCREEN_WIDTH - 10) // 2, y ,10,10))
 
 
+    player.move(pygame.K_w, pygame.K_s, bounds=pygame.Rect(60,0,15,SCREEN_HEIGHT))
+    player.draw(screen)
 
+    computer.draw(screen)
 
+    ball.move(bounds=BALL_SPACE)
+    ball.draw(screen)
 
     pygame.display.update() #Updates the display surface
     clock.tick(60)
