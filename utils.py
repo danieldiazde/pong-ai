@@ -13,11 +13,11 @@ class Paddle:
         keys = pygame.key.get_pressed()
         self.direction = 0
 
-        if keys[up_keys[0]] or keys[up_keys[1]] and self.rect.top >bounds.top:
+        if (keys[up_keys[0]] or keys[up_keys[1]]) and self.rect.top >bounds.top:
             self.rect.y -= self.speed
             self.direction = -1
 
-        if keys[down_keys[0]] or keys[down_keys[1]] and self.rect.bottom < bounds.bottom:
+        if (keys[down_keys[0]] or keys[down_keys[1]]) and self.rect.bottom < bounds.bottom:
             self.rect.y += self.speed
             self.direction = 1
 
