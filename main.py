@@ -1,6 +1,6 @@
 import pygame
 from sys import exit
-from utils import Paddle, Ball, draw_text
+from utils import Paddle, Ball, draw_text, center_based_opponent
 
 
 pygame.init()
@@ -19,6 +19,9 @@ computer_score = 0
 ball = Ball(SCREEN_WIDTH//2,SCREEN_HEIGHT//2)
 ball.reset(GAME_BOUNDS)
 
+up_keys = (pygame.K_w, pygame.K_UP)
+down_keys = (pygame.K_s, pygame.K_DOWN)
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -34,9 +37,11 @@ while running:
     draw_text(screen, f'{player_score}', SCREEN_WIDTH/2 - 200, 100)
     draw_text(screen, f'{computer_score}', SCREEN_WIDTH / 2 + 200, 100)
 
-    player.move(pygame.K_w, pygame.K_s, bounds=pygame.Rect(60,0,15,SCREEN_HEIGHT))
+
+    player.move(up_keys, down_keys, bounds=pygame.Rect(60,0,15,SCREEN_HEIGHT))
     player.draw(screen)
 
+    center_based_opponent(ball, computer, SCREEN_HEIGHT)
     computer.draw(screen)
 
     ball.move(bounds=GAME_BOUNDS, paddles=[player, computer])

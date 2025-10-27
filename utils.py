@@ -9,15 +9,15 @@ class Paddle:
         self.speed = speed
         self.direction = 0
 
-    def move(self, up, down, bounds:pygame.Rect):
+    def move(self, up_keys, down_keys, bounds:pygame.Rect):
         keys = pygame.key.get_pressed()
         self.direction = 0
 
-        if keys[up] and self.rect.top >bounds.top:
+        if keys[up_keys[0]] or keys[up_keys[1]] and self.rect.top >bounds.top:
             self.rect.y -= self.speed
             self.direction = -1
 
-        if keys[down] and self.rect.bottom < bounds.bottom:
+        if keys[down_keys[0]] or keys[down_keys[1]] and self.rect.bottom < bounds.bottom:
             self.rect.y += self.speed
             self.direction = 1
 
@@ -77,3 +77,14 @@ def draw_text(screen, text, x, y):
     image_of_text = font.render(text, True, 'white')
     rect_of_image = image_of_text.get_rect(center=(x,y))
     screen.blit(image_of_text, rect_of_image)
+
+def center_based_opponent(ball, computer, screen_height):
+    if ball.rect.centery < computer.rect.centery:
+        computer.rect.centery -= computer.speed
+    elif ball.rect.centery  > computer.rect.centery:
+        computer.rect.centery += computer.speed
+
+    if computer.rect.top < 0:
+        computer.rect.top = 0
+    elif computer.rect.bottom > screen_height:
+        computer.rect.bottom = screen_height
