@@ -46,7 +46,7 @@ class Ball:
         self.speed_x = direction_x*self.min_speed
         self.speed_y = angle_y*self.min_speed
 
-    def move(self, bounds: pygame.Rect):
+    def move(self, bounds: pygame.Rect, paddles: list):
         self.rect.x += self.speed_x
         self.rect.y += self.speed_y
 
@@ -59,8 +59,21 @@ class Ball:
             if abs(self.speed_y) > self.__class__.min_speed:
                 self.speed_y -= self.__class__.y_bounce_decrease if self.speed_y > 0 else -self.__class__.y_bounce_decrease
 
-        if self.rect.left < bounds.left or self.rect.right > bounds.right:
-            self.reset(bounds)
+        for paddle in paddles:
+            if self.rect.colliderect(paddle):
+                if self.speed_x >0:
+                    self.rect.right = paddle.rect.left
+                else:
+                    self.rect.left = paddle.rect.right
+                self.speed_x += 0.3 if self.speed_x > 0 else -0.3
+                self.speed_x *=-1
+                self.speed_y += paddle.direction*6
             
     def draw(self, screen):
         screen.blit(self.surf, self.rect)
+
+def draw_text(screen, text, x, y):
+    font = pygame.font.SysFont('Display', 200)
+    image_of_text = font.render(text, True, 'white')
+    rect_of_image = image_of_text.get_rect(center=(x,y))
+    screen.blit(image_of_text, rect_of_image)
