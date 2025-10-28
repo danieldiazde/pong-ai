@@ -2,7 +2,7 @@ import pygame
 import random
 class Paddle:
     width = 15
-    height = 80
+    height = 75
 
     def __init__(self, x, y, speed):
         self.rect = pygame.Rect(x, y, self.__class__.width, self.__class__.height)
@@ -25,19 +25,17 @@ class Paddle:
         pygame.draw.rect(screen, 'white', self.rect)
 
 class Ball:
-    min_speed = 5
+    min_speed = 7
     y_bounce_decrease = 1
 
-    def __init__(self, x, y, radius=7.5, speed_x=None, speed_y=None, color='white'):
-        self.radius = radius
+    def __init__(self, x, y, speed_x=None, speed_y=None, color='white'):
         self.color = color
         self.speed_x = speed_x if speed_x is not None else self.__class__.min_speed
         self.speed_y = speed_y if speed_y is not None else self.__class__.min_speed
 
-        self.surf = pygame.Surface((radius * 2, radius * 2), pygame.SRCALPHA)
-        pygame.draw.circle(self.surf, self.color, (radius, radius), radius)
-
-        self.rect = self.surf.get_rect(topleft=(x, y))
+        self.surf = pygame.Surface((15, 15), pygame.SRCALPHA)
+        self.rect = self.surf.get_rect(topleft=(x,y))
+        pygame.draw.rect(self.surf, self.color, (0,0,15,15))
 
     def reset(self, bounds: pygame.Rect):
         self.rect.center =  bounds.center
