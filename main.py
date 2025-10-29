@@ -1,6 +1,6 @@
 import pygame
 from sys import exit
-from game import PongEnv, draw_text, center_based_opponent
+from game import PongEnv, draw_text
 
 pygame.init()
 Env = PongEnv(1280,720)

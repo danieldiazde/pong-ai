@@ -72,18 +72,6 @@ def draw_text(screen, text, x, y):
     image_of_text = font.render(text, True, 'white')
     rect_of_image = image_of_text.get_rect(center=(x,y))
     screen.blit(image_of_text, rect_of_image)
-
-def center_based_opponent(ball, computer, screen_height):
-    if ball.rect.centery < computer.rect.centery:
-        computer.rect.centery -= computer.speed
-    elif ball.rect.centery  > computer.rect.centery:
-        computer.rect.centery += computer.speed
-
-    if computer.rect.top < 0:
-        computer.rect.top = 0
-    elif computer.rect.bottom > screen_height:
-        computer.rect.bottom = screen_height
-
 class PongEnv:
     def __init__(self, width, height):
         self.width, self.height = width, height
@@ -160,10 +148,8 @@ class PongEnv:
             state = self.reset()
             done = True
 
-        
         return (state, self.reward, done)
 
-        
     def render(self):
         self.player.draw(self.screen)
         self.computer.draw(self.screen)   
