@@ -154,6 +154,3 @@ class PongEnv:
         self.player.draw(self.screen)
         self.computer.draw(self.screen)   
         self.ball.draw(self.screen)
-        
-
-
